@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b4fa1">
+    <title>ASCII Code</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="brand"><span class="logo">01</span> ASCII Code</div>
+        <div class="themes" role="group" aria-label="Tema">
+            <button id="light" aria-label="Modalità chiara" title="Modalità chiara"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></button>
+            <button id="dark" aria-label="Modalità scura" title="Modalità scura"><svg viewBox="0 0 24 24"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg></button>
+        </div>
+    </header>
+    <main>
+        <h1>ASCII Code</h1>
+        <p class="subtitle">String to numeric code converter</p>
+        <section class="panel">
+            <label for="testo" class="heading">Inserisci una stringa</label>
+            <textarea id="testo" rows="3" placeholder="Scrivi qui..."></textarea>
+            <fieldset>
+                <legend>Codifica dei caratteri</legend>
+                <div class="modes">
+                    <label><input type="radio" name="mode" value="ascii" checked> ASCII</label>
+                    <label><input type="radio" name="mode" value="unicode"> Unicode</label>
+                </div>
+                <p id="mode-info" class="muted"></p>
+            </fieldset>
+            <fieldset>
+                <legend>Impostazioni di conversione</legend>
+                <button id="reset" class="link" type="button">↻ Ripristina</button>
+                <div class="checks">
+                    <label><input type="checkbox" id="caseSensitive"> Case-sensitive</label>
+                    <label><input type="checkbox" id="letters" checked> Considera lettere</label>
+                    <label><input type="checkbox" id="numbers" checked> Considera numeri</label>
+                    <label><input type="checkbox" id="spaces"> Considera spazi</label>
+                    <label><input type="checkbox" id="special"> Considera caratteri speciali</label>
+                </div>
+            </fieldset>
+            <div class="result">
+                <span id="result-label" class="muted">CODICE GENERATO · ASCII</span>
+                <output id="risultato" for="testo" aria-live="polite">0</output>
+                <button id="copy" class="primary"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg> Copia codice</button>
+                <span id="copy-status" role="status"></span>
+            </div>
+            <div class="stats">
+                <div><strong id="inserted">0</strong><span>Inseriti</span></div>
+                <div><strong id="included">0</strong><span>Considerati</span></div>
+                <div><strong id="ignored">0</strong><span>Ignorati</span></div>
+            </div>
+            <div class="processed"><h2>Stringa elaborata</h2><pre id="processed">—</pre></div>
+            <details><summary>Dettaglio del calcolo</summary><div class="table-wrap"><table><thead><tr><th>Carattere</th><th id="value-label">Valore ASCII</th></tr></thead><tbody id="values"></tbody><tfoot><tr><th>Totale</th><th id="total">0</th></tr></tfoot></table></div></details>
+        </section>
+        <footer>ASCII Code · v1.0</footer>
+    </main>
+</body>
+</html>
